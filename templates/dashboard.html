@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="header">
+        <h1>🖨️ Bambu P1S Dashboard</h1>
+        <p>Custom Product Automation System</p>
+    </div>
+    
+    <div class="status-bar">
+        <div class="status-item">
+            <div class="status-indicator {{ 'online' if bambu_status.get('status') == 'ready' else 'offline' }}"></div>
+            <div>Bambu Studio</div>
+            <div><strong>{{ 'Ready' if bambu_status.get('status') == 'ready' else 'Not Found' }}</strong></div>
+        </div>
+        <div class="status-item">
+            <div class="status-indicator online"></div>
+            <div>Fusion 360</div>
+            <div><strong>Ready</strong></div>
+        </div>
+        <div class="status-item">
+            <div class="status-indicator {{ 'online' if queue|length > 0 else 'offline' }}"></div>
+            <div>Queue</div>
+            <div><strong>{{ queue|length }} items</strong></div>
+        </div>
+        <div class="status-item">
+            <div class="status-indicator online"></div>
+            <div>System</div>
+            <div><strong>Ready</strong></div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="products-section">
+            <h2 class="section-title">Customizable Products</h2>
+            <div class="products-grid">
+                {% for key, product in products.items() %}
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);">
+                        <span style="font-size: 3em; opacity: 0.7;">🎯</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">{{ product.name }}</div>
+                        <div class="product-details">
+                            {{ product.description }}<br>
+                            <strong>Time:</strong> {{ product.estimated_time }} | <strong>Material:</strong> {{ product.material }}
+                        </div>
+                        <button class="customize-btn" onclick="window.location.href='{{ url_for('customize_product', product_key=key) }}'">
+                            Customize & Print
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="sidebar">
+            <div class="queue-section">
+                <h3 class="section-title">Print Queue</h3>
+                <div id="queue-container">
+                    {% if queue %}
+                        {% for job in queue %}
+                        <div class="queue-item" data-job-id="{{ job.id }}">
+                            <div class="queue-item-name">{{ job.product }}</div>
+                            <div class="queue-item-status">{{ job.status.replace('_', ' ').title() }}</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: {{ job.progress }}%"></div>
+                            </div>
+                            <div class="queue-actions">
+                                {% if job.status == 'ready_to_open' %}
+                                    <button onclick="openInBambu('{{ job.id }}')" class="btn-small btn-primary">Open in Bambu Studio</button>
+                                {% endif %}
+                                {% if job.status == 'opened_in_bambu' %}
+                                    <span class="btn-small btn-success" style="background: #27ae60;">Opened in Bambu Studio</span>
+                                {% endif %}
+                                <button onclick="cancelJob('{{ job.id }}')" class="btn-small btn-danger">Cancel</button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-queue">
+                            <p>No items in queue</p>
+                            <p style="font-size: 0.8em; color: #7f8c8d;">Customize a product to get started</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h3 class="section-title">Today's Stats</h3>
+                <div class="stat-item">
+                    <div class="stat-number">{{ queue|selectattr("status", "equalto", "opened_in_bambu")|list|length }}</div>
+                    <div class="stat-label">Opened in Bambu Studio</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">{{ queue|length }}</div>
+                    <div class="stat-label">Total Jobs</div>
+                </div>
+                <button onclick="openOutputFolder()" class="btn btn-secondary" style="width: 100%; margin-top: 15px;">
+                    📁 Open Output Folder
+                </button>
+                
+                <!-- Debug section -->
+                <div class="debug-section" style="margin-top: 20px; padding: 15px; background: #fff; border-radius: 10px; font-size: 0.8em;">
+                    <h4 style="margin-bottom: 10px; color: #2c3e50;">Debug Info</h4>
+                    <button onclick="testAPI()" class="btn-small btn-primary">Test API</button>
+                    <button onclick="console.log('Dashboard object:', dashboard)" class="btn-small btn-secondary">Check Console</button>
+                    <div id="debug-output" style="margin-top: 10px; padding: 8px; background: #f8f9fa; border-radius: 5px; font-family: monospace; font-size: 0.7em; max-height: 100px; overflow-y: auto;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="notification" class="notification">
+    <span id="notification-text"></span>
+</div>
+{% endblock %}

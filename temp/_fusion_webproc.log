@@ -1,0 +1,56 @@
+[2025-08-28 20:04:40] run() failure: Traceback (most recent call last):
+  File "C:/Users/joshc/AppData/Roaming/Autodesk/Autodesk Fusion 360/API/AddIns/modify_existing_model/modify_existing_model.py", line 335, in run
+    evts = app.customEvents
+           ^^^^^^^^^^^^^^^^
+AttributeError: 'Application' object has no attribute 'customEvents'
+
+[2025-08-28 20:04:47] Add-in stopped.
+[2025-08-28 20:04:51] run() failure: Traceback (most recent call last):
+  File "C:/Users/joshc/AppData/Roaming/Autodesk/Autodesk Fusion 360/API/AddIns/modify_existing_model/modify_existing_model.py", line 335, in run
+    evts = app.customEvents
+           ^^^^^^^^^^^^^^^^
+AttributeError: 'Application' object has no attribute 'customEvents'
+
+[2025-08-28 20:05:31] Add-in stopped.
+[2025-08-28 20:07:17] Add-in started.
+[2025-08-28 20:07:57] Add-in stopped.
+[2025-08-28 20:08:00] Add-in started.
+[2025-08-28 20:08:15] Detected change: C:\automate\temp\fusion_params.json
+[2025-08-28 20:08:15] Processing: C:\automate\temp\fusion_params.json
+[2025-08-28 20:08:18] Collected bodies for 3MF: 4
+[2025-08-28 20:08:18] 3MF export failed: Traceback (most recent call last):
+  File "C:/Users/joshc/AppData/Roaming/Autodesk/Autodesk Fusion 360/API/AddIns/modify_existing_model/modify_existing_model.py", line 218, in _process_job
+    opts3mf = exp.create3MFExportOptions(target_for_3mf, output_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ExportManager' object has no attribute 'create3MFExportOptions'. Did you mean: 'createC3MFExportOptions'?
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:/Users/joshc/AppData/Roaming/Autodesk/Autodesk Fusion 360/API/AddIns/modify_existing_model/modify_existing_model.py", line 221, in _process_job
+    opts3mf = exp.createC3MFExportOptions(target_for_3mf, output_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users/joshc/AppData/Local/Autodesk/webdeploy/production/7627f627889be835182cfc345110c3c9f5bc9cc3/Api/Python/packages\adsk\fusion.py", line 24843, in createC3MFExportOptions
+    return _fusion.ExportManager_createC3MFExportOptions(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 3 : Invalid geometry type
+
+[2025-08-28 20:08:18] STL export OK: C:\automate\output\classic_paddle_1756408093.stl
+[2025-08-28 20:08:18] safe_close: Traceback (most recent call last):
+  File "C:/Users/joshc/AppData/Roaming/Autodesk/Autodesk Fusion 360/API/AddIns/modify_existing_model/modify_existing_model.py", line 92, in _safe_close
+    if doc and not doc.isClosed:
+                   ^^^^^^^^^^^^
+AttributeError: 'FusionDocument' object has no attribute 'isClosed'
+
+[2025-08-28 20:14:28] Add-in stopped.
+[2025-08-28 20:14:36] Add-in started.
+[2025-08-28 20:14:51] Detected change: C:\automate\temp\fusion_params.json
+[2025-08-28 20:14:51] Processing: C:\automate\temp\fusion_params.json
+[2025-08-28 20:14:53] 3MF target type: rootComponent, count=0
+[2025-08-28 20:14:53] 3MF export OK (occurrences): C:\automate\output\classic_paddle_1756408489.3mf
+[2025-08-28 20:14:53] safe_close: Traceback (most recent call last):
+  File "C:/Users/joshc/AppData/Roaming/Autodesk/Autodesk Fusion 360/API/AddIns/modify_existing_model/modify_existing_model.py", line 90, in _safe_close
+    if doc and not doc.isClosed:
+                   ^^^^^^^^^^^^
+AttributeError: 'FusionDocument' object has no attribute 'isClosed'
+

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Customize {{ product.name }} - Bambu P1S Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header">
+        <h1>🎨 Customize {{ product.name }}</h1>
+        <p>{{ product.description }}</p>
+    </div>
+    
+    <div class="customize-content">
+        <div class="customize-form">
+            <form id="customizeForm">
+                <input type="hidden" name="product_key" value="{{ product_key }}">
+                
+                {% for field in product.text_fields %}
+                <div class="form-group">
+                    <label class="form-label">{{ field.label }}</label>
+                    <input type="text" 
+                           name="{{ field.name }}" 
+                           class="form-input"
+                           maxlength="{{ field.max_length }}"
+                           {% if field.get('required', True) %}required{% endif %}
+                           placeholder="Enter {{ field.label.lower() }}">
+                    <div class="field-info">Max {{ field.max_length }} characters</div>
+                </div>
+                {% endfor %}
+                
+                <div class="form-group">
+                    <label class="form-label">Special Instructions (Optional)</label>
+                    <textarea name="instructions" 
+                              class="form-input" 
+                              rows="3"
+                              placeholder="Any special requirements or notes..."></textarea>
+                </div>
+                
+                <div class="estimate-info">
+                    <h4>Print Estimate</h4>
+                    <div class="estimate-grid">
+                        <div class="estimate-item">
+                            <strong>Time:</strong> {{ product.estimated_time }}
+                        </div>
+                        <div class="estimate-item">
+                            <strong>Material:</strong> {{ product.material }}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" onclick="window.location.href='{{ url_for('dashboard') }}'" class="btn btn-secondary">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Generate & Queue for Printing
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="preview-section">
+            <h3>Preview</h3>
+            <div class="preview-container">
+                <div class="preview-model">
+                    <div style="font-size: 4em; opacity: 0.3;">🖨️</div>
+                    <p>3D preview will appear here</p>
+                </div>
+                <div class="preview-text">
+                    <h4>Your Text:</h4>
+                    <div id="text-preview">Enter text to see preview</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="processing-modal" class="modal">
+    <div class="modal-content">
+        <h3>Processing Your Order</h3>
+        <div class="processing-steps">
+            <div class="step active" id="step-1">
+                <div class="step-icon">⚙️</div>
+                <div class="step-text">Generating 3D Model</div>
+            </div>
+            <div class="step" id="step-2">
+                <div class="step-icon">🔄</div>
+                <div class="step-text">Preparing for Print</div>
+            </div>
+            <div class="step" id="step-3">
+                <div class="step-icon">✅</div>
+                <div class="step-text">Added to Queue</div>
+            </div>
+        </div>
+        <div class="processing-progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="processing-progress-fill"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
